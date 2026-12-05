@@ -1,12 +1,67 @@
-# Python
+# ===== Python (standard template) =====
 __pycache__/
-*.pyc
-.venv/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.lcov
+.hypothesis/
+.pytest_cache/
+.pytype/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+cython_debug/
 
-# Node
+# Virtual environments
+.env
+.envrc
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+.pixi/*
+!.pixi/config.toml
+
+# ===== Node =====
 node_modules/
 frontend/dist/
+npm-debug.log*
 
+# ===== AeroTwin project rules =====
 # Original datasets are kept locally and are NOT pushed to GitHub
 # (they are large public downloads; see DATASET_INVENTORY.md for sources)
 Anemometry_data/
@@ -19,6 +74,10 @@ EEE_Files/
 backend/data/raw/
 backend/outputs/*.pt
 backend/outputs/*.npz
+
+# Secrets
+.pypirc
+.streamlit/secrets.toml
 
 # OS / editor
 .DS_Store
