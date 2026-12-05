@@ -1,8 +1,0 @@
-# AeroTwin backend dependencies (Week 1)
-# Install with:
-#   python -m pip install -r requirements.txt
-# If your network uses a proxy with self-signed certificates, add:
-#   --trusted-host pypi.org --trusted-host files.pythonhosted.org
-
-numpy>=1.24
-torch>=2.0        # CPU build is sufficient for Week 1
