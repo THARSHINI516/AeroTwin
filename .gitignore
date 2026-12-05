@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node
+node_modules/
+frontend/dist/
+
+# Original datasets are kept locally and are NOT pushed to GitHub
+# (they are large public downloads; see DATASET_INVENTORY.md for sources)
+Anemometry_data/
+PIV_data/
+IR_data/
+LS94_database_REV260302/
+EEE_Files/
+
+# Backend artefacts that can be regenerated
+backend/data/raw/
+backend/outputs/*.pt
+backend/outputs/*.npz
+
+# OS / editor
+.DS_Store
+Thumbs.db
