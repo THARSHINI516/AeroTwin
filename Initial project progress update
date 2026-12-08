@@ -1,0 +1,48 @@
+# AeroTwin – Project Progress
+
+## Project Overview
+AeroTwin is a NASA EEE-HPT-based digital twin project that uses Physics-Informed Neural Networks (PINNs), machine learning and 3D visualization to explore turbine blade thermal behaviour.
+
+## Work Completed So Far
+
+### 1. Backend Development
+- Set up the FastAPI backend architecture.
+- Implemented dataset ingestion and preprocessing.
+- Developed PINN mathematical formulations and model architectures.
+- Created model training and evaluation pipelines.
+- Implemented prediction and analytics APIs.
+
+### 2. NASA Dataset Integration
+- Integrated NASA EEE-HPT datasets.
+- Inspected NASA Film Cooling IR data.
+- Processed LS94 database data.
+- Extracted turbine blade wall-temperature information.
+
+### 3. PINN Model Development
+- Developed PINN model configurations for different datasets.
+- Implemented training, validation and checkpoint management.
+- Trained IR effectiveness models using NASA experimental data.
+- Added prediction APIs and domain warnings.
+
+### 4. Frontend Development
+- Developed the React dashboard.
+- Integrated backend analytics and prediction APIs.
+- Added model comparison and experiment history pages.
+
+### 5. 3D Digital Twin
+- Integrated NASA HPT geometry.
+- Generated individual Stator 1, Rotor 1, Stator 2 and Rotor 2 blade meshes.
+- Implemented individual blade visibility controls.
+- Added mesh validation and coordinate matching reports.
+
+## Current Progress
+- Backend and frontend development completed for the implemented features.
+- Individual blade mesh generation and geometric matching completed according to validation reports.
+- NASA wall-temperature mapping onto individual mesh vertices is the next development stage.
+
+## Next Steps
+- Map NASA wall-temperature data onto individual blade meshes.
+- Validate temperature mapping accuracy.
+- Implement scientific temperature visualization.
+- Perform final integration and testing.
+- Prepare project documentation and final demonstration.
