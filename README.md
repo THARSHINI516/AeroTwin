@@ -14,6 +14,8 @@ in the physics of the heat equation.
 |---|---|
 | `DAY1_PROGRESS.md` | Day 1 activities and learning outcomes |
 | `DAY2_PROGRESS.md` | Day 2 development progress (first backend + frontend implementation, local) |
+| `DAY3_PROGRESS.md` | Day 3 progress: PINN implementation, tests, baseline comparison |
+| `WEEK2_PROGRESS.md` | Detailed Week 2 / Day 3 PINN technical report (architecture, math, tests, limitations) |
 | `PROJECT_ARCHITECTURE.md` | Planned workflow: datasets → preprocessing → prediction model → 3D visualization |
 | `DATASET_OVERVIEW.md` | Inspection summary of the five project datasets |
 
@@ -52,10 +54,32 @@ in the physics of the heat equation.
 - Implementation source code is maintained locally and is not part
   of this documentation push (see `DAY2_PROGRESS.md` for details).
 
+## Day 3 Progress (2026-12-08)
+
+- Implemented a Physics-Informed Neural Network (PINN): the 3D
+  transient heat equation (f = T_t − α∇²T) is enforced during
+  training via PyTorch autograd, with data, physics, initial- and
+  boundary-condition losses (targets derived from the documented
+  analytical solution).
+- New modules: `physics/` (heat equation residual, collocation point
+  generation, loss components), `training/train_pinn.py` (curriculum
+  training: Adam pretrain → physics phase → L-BFGS refinement),
+  `training/compare_models.py`, and an 11-test independent suite
+  (`testing/run_week2_tests.py`) — all passing.
+- Verified results (SYNTHETIC analytical data, not real turbine
+  measurements): PINN MAE 0.657, RMSE 0.962, R² 0.9961, physics
+  residual mean |f| 0.097 — versus the Day 2 baseline's residual
+  4.42. The baseline remains slightly more accurate pointwise
+  (RMSE 0.649) but its field does not satisfy the PDE.
+- DeepXDE was evaluated for compatibility: not installed; the PyTorch
+  autograd implementation is primary.
+- The PINN backend code (with its required Day 2 dependencies) is
+  included in this push; the frontend is unchanged.
+
 ## Planned Phases
 
-- **Next phase:** physics-informed (heat-equation) loss to convert the
-  basic network into a PINN, real-data (LS-94) mapping, and
+- **Next phase:** real-data (LS-94) mapping onto blade coordinates,
+  physical-unit scaling of the PDE domain, adaptive collocation, and
   backend–frontend integration.
 
 ## Notes
