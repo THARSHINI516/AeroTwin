@@ -16,6 +16,7 @@ in the physics of the heat equation.
 | `DAY2_PROGRESS.md` | Day 2 development progress (first backend + frontend implementation, local) |
 | `DAY3_PROGRESS.md` | Day 3 progress: PINN implementation, tests, baseline comparison |
 | `WEEK2_PROGRESS.md` | Detailed Week 2 / Day 3 PINN technical report (architecture, math, tests, limitations) |
+| `DAY4_PROGRESS.md` | Day 4 progress: LS94 real-data inspection, loader, geometry mapping, tests |
 | `PROJECT_ARCHITECTURE.md` | Planned workflow: datasets → preprocessing → prediction model → 3D visualization |
 | `DATASET_OVERVIEW.md` | Inspection summary of the five project datasets |
 
@@ -75,6 +76,27 @@ in the physics of the heat equation.
   autograd implementation is primary.
 - The PINN backend code (with its required Day 2 dependencies) is
   included in this push; the frontend is unchanged.
+
+## Day 4 Progress (2026-12-08)
+
+- Inspected all LS94 experimental dataset assets: 94 thermal test
+  files (15 test IDs, 94 repetitions), tests_list.xls (6 sheets, 73
+  exact-code matched conditions), blade profile coordinates (403
+  points, 2 configurations).
+- Implemented a modular LS94 real-data loader (`backend/data_loaders/
+  ls94_loader.py`): full thermal-file parsing preserving all
+  measurements, test IDs, repetitions, units and side labels;
+  exact-code condition joining without borrowing between repetitions;
+  blade-contour segmentation (suction/pressure branches) and verified
+  S→(X,Y) mapping with explicit origin assumption.
+- Verified S-origin alignment: all 1598+1598 measured S values fall
+  within their branch lengths; cooling-hole exit S positions are
+  consistent with the h-distribution bump downstream of injection.
+- Confirmed what LS94 data CAN provide (surface Tw, h, test
+  conditions) and CANNOT provide (3D field, time labels, dense
+  supervision for the PINN).
+- 7/7 new Day 4 tests passed; 11/11 Week 2 regression tests still
+  passing. `requirements.txt` updated (openpyxl, xlrd).
 
 ## Planned Phases
 
